@@ -212,6 +212,9 @@ jobs:
   linux:
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'linux' }}
     runs-on: ubuntu-latest
+    env:
+      # ffmpeg-sys-next's bindgen 0.70 emits incorrect layouts with libclang 22.
+      LIBCLANG_PATH: /usr/lib/llvm-21/lib
     steps:
       - name: Checkout codes
         uses: actions/checkout@v6
@@ -238,6 +241,7 @@ jobs:
           sudo apt-get update
           sudo apt-get -y install \
             autoconf automake build-essential cmake git-core \
+            libclang-21-dev \
             libass-dev libfreetype6-dev libgnutls28-dev libmp3lame-dev libsdl2-dev libtool \
             libx11-dev libva-dev libvdpau-dev libdrm-dev \
             libvorbis-dev \
